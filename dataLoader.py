@@ -38,7 +38,6 @@ class dataLoader:
             if info_dict and isinstance(info_dict, dict):
                 # Convert the flat metadata dictionary into a single-row dataframe
                 info_frame = pd.DataFrame([info_dict])
-                info_frame["Ticker"] = tick_sym
             else:
                 info_frame = pd.DataFrame([{"Ticker": tick_sym}])
         except Exception as e:
