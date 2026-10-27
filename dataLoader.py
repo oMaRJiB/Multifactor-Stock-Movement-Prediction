@@ -16,8 +16,8 @@ class dataLoader:
         """ Load stored data"""
         try:
             return pd.read_csv(PRICES), pd.read_csv(METADATA)
-        except FileNotFoundError:
-            raise Exception("Run downloadTickers() first")
+        except FileNotFoundError as e:
+            raise FileNotFoundError("Stored data not found. Run downloadTickers() first.") from e
 
     def downloadTicker(self, tick_sym:str):
         ticker = yf.Ticker(tick_sym)
@@ -47,9 +47,14 @@ class dataLoader:
 
         return frame, info_frame
 
-    def downloadTickers(self):
-        stock_frames = []
-        info_frames = []
+    def downloadTickers(self,overwrite=False, append=False):
+        if((not overwrite) and (PRICES.is_file() and METADATA.is_file())):
+            return
+        if(append):
+            pass
+        else:   
+            stock_frames = []
+            info_frames = []
         for ticker in self.stocks:
             try:
                 price_df, info_df = self.downloadTicker(ticker)
@@ -71,5 +76,6 @@ class dataLoader:
         prices["Date"] = pd.to_datetime(prices["Date"], utc=True).dt.tz_convert(None)
         prices = prices.sort_values(["Ticker", "Date"]).reset_index(drop=True)
 
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
         prices.to_csv(PRICES, index=False)
         metadata.to_csv(METADATA, index=False)
