@@ -21,7 +21,13 @@ class dataLoader:
 
     def downloadTicker(self, tick_sym:str):
         ticker = yf.Ticker(tick_sym)
-        frame = ticker.history(period="max", interval="1d", actions=True)
+        frame = yf.download(tickers=tick_sym,
+                            period="max",
+                            interval="1d",
+                            group_by='column',
+                            auto_adjust=False,
+                            repair=True,
+                            progress=True)
         if frame.empty:
             print(f"WARNING: no rows returned for {tick_sym}")
             return pd.DataFrame(), pd.DataFrame()
