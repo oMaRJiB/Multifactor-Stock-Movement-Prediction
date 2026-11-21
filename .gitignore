@@ -220,4 +220,8 @@ __marimo__/
 .streamlit/secrets.toml
 .DS_Store
 
-data/raw/
+data/raw/data/raw/stock_prices_raw.csv
+
+data/raw/stock_prices_raw.csv
+data/processed/stock_features.csv
+__pycache__/
