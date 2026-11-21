@@ -225,3 +225,6 @@ data/raw/data/raw/stock_prices_raw.csv
 data/raw/stock_prices_raw.csv
 data/processed/stock_features.csv
 __pycache__/
+
+.json
+/data/
