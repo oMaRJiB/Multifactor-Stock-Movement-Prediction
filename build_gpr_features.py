@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = Path(__file__).resolve().parent / "data"
 SNAPSHOT = DATA / "raw/gpr/data_gpr_daily_recent_downloaded_20261120.dta"
 FEATURE = "GPR_weekly_mean_lagged"
 
