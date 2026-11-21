@@ -2,10 +2,13 @@
 import yfinance as yf
 import pandas as pd
 from pathlib import Path
+import requests
+import os
 
 RAW_DIR = Path("data/raw")
 PRICES = RAW_DIR / "stock_prices_raw.csv"
 METADATA = RAW_DIR / "stock_metadata_raw.csv"
+API_KEY = os.getenv("FRED_API")
 
 class dataLoader:
     def __init__(self, csv:Path, tickerColHead:str):
